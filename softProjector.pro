@@ -31,6 +31,11 @@ QT += core \
 
 TARGET = SoftProjector
 TEMPLATE = app
+
+# NDI SDK Integration
+INCLUDEPATH += $$PWD/ndi/include
+LIBS += -L$$PWD/ndi/lib -lndi
+
 CONFIG += x86 ppc x86_64 ppc64 # Compile a universal build
 
 RES_DIR = $${PWD}/unknownsys_build
@@ -88,9 +93,11 @@ SOURCES += main.cpp \
     projectordisplayscreen.cpp \
     imagegenerator.cpp \
     spimageprovider.cpp \
-    mediacontrol.cpp
+    mediacontrol.cpp \
+    ndistreamer.cpp
 HEADERS += softprojector.hpp \
     songwidget.hpp \
+    ndistreamer.hpp \
     biblewidget.hpp \
     editwidget.hpp \
     song.hpp \
