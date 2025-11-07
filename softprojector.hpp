@@ -40,6 +40,8 @@
 #include "videoinfo.hpp"
 #include "slideshoweditor.hpp"
 #include "schedule.hpp"
+#include "ndistreamer.hpp"
+#include <QTimer>
 
 class QActionGroup;
 
@@ -135,7 +137,12 @@ private:
     QList<Schedule> schedule;
     QDir appDataDir;
 
+    NDIStreamer *ndiStreamer;
+    QTimer *ndiTimer;
+
 private slots:
+    void on_actionStartNDI_toggled(bool checked);
+    void sendNDIFrame();
     void showDisplayScreen(bool show);
 
     void applySetting(GeneralSettings &g, Theme &t, SlideShowSettings &s,

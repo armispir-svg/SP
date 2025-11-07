@@ -239,6 +239,8 @@
     <addaction name="actionClear"/>
     <addaction name="actionHide"/>
     <addaction name="actionCloseDisplay"/>
+    <addaction name="separator"/>
+    <addaction name="actionStartNDI"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuSchedule"/>
@@ -638,6 +640,17 @@
    </property>
    <property name="toolTip">
     <string>Turn Display Screen On/Off</string>
+   </property>
+  </action>
+  <action name="actionStartNDI">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Start NDI Stream</string>
+   </property>
+   <property name="toolTip">
+    <string>Start or stop the NDI stream</string>
    </property>
   </action>
  </widget>

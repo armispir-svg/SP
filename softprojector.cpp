@@ -58,6 +58,12 @@ SoftProjector::SoftProjector(QWidget *parent)
 
     ui->setupUi(this);
 
+    // NDI Initializations
+    ndiStreamer = new NDIStreamer(this);
+    ndiTimer = new QTimer(this);
+    connect(ui->actionStartNDI, &QAction::toggled, this, &SoftProjector::on_actionStartNDI_toggled);
+    connect(ndiTimer, &QTimer::timeout, this, &SoftProjector::sendNDIFrame);
+
     // Create action group for language slections
     languagePath = qApp->applicationDirPath()+QString(QDir::separator())+"translations"+QString(QDir::separator());
     createLanguageActions();
@@ -2472,4 +2478,39 @@ void SoftProjector::openScheduleItem(QSqlQuery &q, const int scid, Announcement 
     a.backgroundPath = q.value(11).toString();
     a.alignmentV = q.value(12).toInt();
     a.alignmentH = q.value(13).toInt();
+}
+
+void SoftProjector::on_actionStartNDI_toggled(bool checked)
+{
+    if (checked)
+    {
+        if (ndiStreamer->start())
+        {
+            if (pds1->isHidden())
+            {
+                pds1->show();
+            }
+            ndiTimer->start(1000 / 30); // 30 FPS
+            ui->actionStartNDI->setText(tr("Stop NDI Stream"));
+        }
+        else
+        {
+            ui->actionStartNDI->setChecked(false);
+        }
+    }
+    else
+    {
+        ndiStreamer->stop();
+        ndiTimer->stop();
+        ui->actionStartNDI->setText(tr("Start NDI Stream"));
+    }
+}
+
+void SoftProjector::sendNDIFrame()
+{
+    if (!pds1->isHidden())
+    {
+        QPixmap pixmap = pds1->grab();
+        ndiStreamer->sendFrame(pixmap.toImage());
+    }
 }
